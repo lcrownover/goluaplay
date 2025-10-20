@@ -6,7 +6,7 @@ import (
 	"github.com/Shopify/go-lua"
 )
 
-func DebugModule(L *lua.State) int {
+func DebugModuleFunc(L *lua.State) int {
 	var output string
 	var err error
 	L.NewTable()

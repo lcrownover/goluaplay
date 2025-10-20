@@ -16,17 +16,19 @@ function dump(tbl)
     io.write("\n")
 end
 
-local debug_out = core.debug("this will be in the file!")
+local core = caravel.core
 
-if debug_out.error == nil then
-  print("output: " .. debug_out.output)
+local d = core.debug("this will be in the file!")
+
+if d.error == nil then
+  print("output: " .. d.output)
 else
-  print("error: " .. debug_out.error)
+  print("error: " .. d.error)
 end
 
-local f = core.file({
+local f = caravel.core.file({
   path = "/tmp/success.txt",
-  content = debug_out.output,
+  content = d.output,
 })
 if f.error ~= nil then
   print("error:" .. f.error)

@@ -1,20 +1,16 @@
 package caravel
 
-import "github.com/Shopify/go-lua"
-
-type CaravelModule interface {
-	Validate(*lua.State) int
-	Run(*lua.State) int
-}
-
-type CaravelModuleResult interface {
-	Valid() (bool, error)
-}
-
+// CaravelModuleParameters represents the parameters for a Caravel module
 type CaravelModuleParameters interface {
 	Valid() (bool, error)
 }
 
+// CaravelModuleResult represents the result of a Caravel module execution
+type CaravelModuleResult interface {
+	Valid() (bool, error)
+}
+
+// CaravelResult represents the result of an entire Caravel application execution
 type CaravelResult struct {
 	Changed    bool
 	Failed     bool
