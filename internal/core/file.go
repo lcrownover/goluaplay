@@ -58,7 +58,7 @@ func FileModuleFunc(L *lua.State) int {
 	}
 	if ok, err := p.Valid(); !ok {
 		res.Failed = true
-		res.Error = err
+		res.Error = fmt.Errorf("invalid parameters: %w", err)
 		return tbl.GenerateResult(L, res)
 	}
 	res.Parameters = p
